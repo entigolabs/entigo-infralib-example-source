@@ -17,7 +17,7 @@ A hello-world module and a chart do not make a platform. Each file under `enviro
 
 An environment file is named `<cloud>_<prefix>.yaml`. The environments live in the entigo-infralib test accounts next to its own biz and pri, so they are `aws_exbiz`, `aws_expri`, `google_exbiz`, `oracle_exbiz` and `azure_exbiz`. Region, project, zone, compartment, location and subscription come from `AWS_REGION`, `GOOGLE_PROJECT`, `GOOGLE_REGION`, `GOOGLE_ZONE`, `OCI_REGION`, `OCI_COMPARTMENT_ID`, `AZURE_LOCATION` and `AZURE_SUBSCRIPTION_ID`, as for the agent.
 
-Releases of this repository are its git tags and GitHub releases; they are also published to [entigo-infralib-example-release](https://github.com/entigolabs/entigo-infralib-example-release), the way entigo-infralib releases go to entigo-infralib-release, to exercise that optional path, and as OCI packages to `ghcr.io/entigolabs/entigo-infralib-example-release`, mirrored to `public.ecr.aws/entigolabs/entigo-infralib-example-release`.
+Releases of this repository are its git tags and GitHub releases; they are also published as OCI packages to `ghcr.io/entigolabs/entigo-infralib-example-release`, mirrored to `public.ecr.aws/entigolabs/entigo-infralib-example-release`.
 
 ## Layout
 
@@ -56,8 +56,8 @@ The kubeconfig is yours to provide, for example `aws eks update-kubeconfig --reg
 ## Pipelines
 
 - **Pull request**: every module a pull request changes is applied in a step of its own on every environment of its cloud and tested. The step stays until the environment is nuked. Needs the `AWS_*`, `GOOGLE_*`, `OCI_*` and `AZURE_*` secrets; a cloud without secrets is left out.
-- **Stable** (by hand; the weekday schedule is off for now): provisions every environment from the latest release in [entigo-infralib-example-release](https://github.com/entigolabs/entigo-infralib-example-release) and runs that release's tests. Dispatched by hand, with one `cloud` or all, it runs the selected environments and no Release follows it.
-- **Release** (after a green scheduled Stable, or by hand): applies `main` to every environment, tests, and when main is ahead of the latest release tags it, creates the GitHub release, publishes the charts, modules and a signed index as OCI packages to ghcr.io mirrored to ECR Public, and publishes `modules/` to [entigo-infralib-example-release](https://github.com/entigolabs/entigo-infralib-example-release). Needs `SSH_PRIVATE_KEY`, a deploy key with write access there. Dispatched with one `cloud`, it applies and tests main on that cloud's environments and releases nothing.
+- **Stable** (by hand; the weekday schedule is off for now): provisions every environment from the latest release, its tag in this repository, and runs that release's tests. Dispatched by hand, with one `cloud` or all, it runs the selected environments and no Release follows it.
+- **Release** (after a green scheduled Stable, or by hand): applies `main` to every environment, tests, and when main is ahead of the latest release tags it, creates the GitHub release, publishes the charts, modules and a signed index as OCI packages to ghcr.io mirrored to ECR Public. Dispatched with one `cloud`, it applies and tests main on that cloud's environments and releases nothing.
 - **Report** (Monday mornings, or by hand): lists the updates available to the modules' Helm chart dependencies, Crossplane providers, OpenTofu providers and registry modules, one job per kind, in the job summary and, with the `SLACK_*` secrets, one Slack message per kind.
 
 ## Status
