@@ -18,6 +18,7 @@
 # prefix and the cidr are its own.
 sources:
   - url: oci://ghcr.io/entigolabs/entigo-infralib-release
+use_oci_proxy: true
 steps:
   - name: net
     type: terraform
