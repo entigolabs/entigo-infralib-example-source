@@ -13,7 +13,7 @@ It holds six modules, tested on five environments across four clouds:
 
 Each module has one input file and one test function per environment (`env.RunEach`), and the environments' tests run in parallel. That is the shape entigo-infralib's own biz and pri scenarios take.
 
-A hello-world module and a chart do not make a platform. Each file under `environments/` is therefore a complete agent configuration that lists the network, cluster, ArgoCD, gateway and DNS modules of the released [entigo-infralib](https://github.com/entigolabs/entigo-infralib-release) beside this repository's own, with the external modules' inputs inline. The agent provisions all of it; this repository's modules are tested on top.
+A hello-world module and a chart do not make a platform. Each file under `environments/` is therefore a complete agent configuration that lists the network, cluster, ArgoCD, gateway and DNS modules of the released [entigo-infralib](https://github.com/entigolabs/entigo-infralib), from its OCI packages, beside this repository's own, with the external modules' inputs inline. The agent provisions all of it; this repository's modules are tested on top.
 
 An environment file is named `<cloud>_<prefix>.yaml`. The environments live in the entigo-infralib test accounts next to its own biz and pri, so they are `aws_exbiz`, `aws_expri`, `google_exbiz`, `oracle_exbiz` and `azure_exbiz`. Region, project, zone, compartment, location and subscription come from `AWS_REGION`, `GOOGLE_PROJECT`, `GOOGLE_REGION`, `GOOGLE_ZONE`, `OCI_REGION`, `OCI_COMPARTMENT_ID`, `AZURE_LOCATION` and `AZURE_SUBSCRIPTION_ID`, as for the agent.
 
