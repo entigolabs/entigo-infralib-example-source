@@ -16,7 +16,7 @@
 # the agent. The environment lives in the entigo-infralib Oracle compartment
 # next to its own biz and pri, so the prefix and the cidr are its own.
 sources:
-  - url: https://github.com/entigolabs/entigo-infralib-release
+  - url: oci://ghcr.io/entigolabs/entigo-infralib-release
 steps:
   - name: net
     type: terraform
